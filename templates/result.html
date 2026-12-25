@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Prediction Result</title>
+  <style>
+    /* Global Style */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("https://static.vecteezy.com/system/resources/thumbnails/030/680/828/small_2x/yellow-background-high-quality-free-photo.jpg") 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    /* Result Card */
+    .result-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 45px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 420px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .result-box h1 {
+      font-size: 26px;
+      color: #020202;
+      margin-bottom: 10px;
+    }
+
+    .result-box p {
+      font-size: 18px;
+      color: #393939;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(90deg, #d32f2f, #b71c1c);
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #b71c1c, #7f0000);
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .result-box {
+        width: 90%;
+        padding: 30px;
+      }
+      .result-box h1 {
+        font-size: 22px;
+      }
+      .btn {
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="result-box">
+    <h1>🎯 Age Prediction Result</h1>
+    <p>Based on your input, the predicted age is:</p>
+    <h1 style="font-size: 36px; color: #b71c1c;">{{ prediction }} years</h1>
+    <div>
+      <a href="{{ url_for('home') }}" class="btn">🔄 Try Again</a>
+      <a href="{{ url_for('login') }}" class="btn">🚪 Logout</a>
+    </div>
+  </div>
+</body>
+</html>

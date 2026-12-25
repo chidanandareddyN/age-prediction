@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ / Help - Age Prediction Using ML</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url("https://www.shutterstock.com/shutterstock/photos/1938891283/display_1500/stock-photo-yellow-gradient-background-illustration-abstract-backgrounds-background-design-yellow-background-1938891283.jpg") no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .overlay {
+        background: rgba(255, 255, 255, 0.1);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.25); /* glass effect */
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        margin: 50px auto;
+        padding: 40px;
+        width: 80%;
+        max-width: 900px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #000; /* black heading */
+        margin-bottom: 30px;
+    }
+
+    h3 {
+        color: #000;
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+
+    p {
+        color: #000; /* black text */
+        text-align: justify;
+        line-height: 1.6;
+        display: none; /* hide answer initially */
+        margin-bottom: 20px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        padding: 12px 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: rgba(0, 0, 0, 0.9);
+    }
+</style>
+</head>
+<body>
+<div class="overlay">
+    <div class="container">
+        <h2>FAQ / Help - Age Prediction Using ML</h2>
+
+        <div class="faq-item">
+            <h3 onclick="toggleAnswer(this)">1. How is my age predicted?</h3>
+            <p>Your age is predicted using machine learning models that analyze the features you provide, such as height, weight, activity level, and other relevant parameters. The model uses patterns learned from data to estimate your age accurately.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleAnswer(this)">2. What data is collected?</h3>
+            <p>The system only collects the features you input for prediction. No personal information is stored without your consent, ensuring privacy and security.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleAnswer(this)">3. How accurate is the prediction?</h3>
+            <p>The accuracy depends on the quality and completeness of the input data. The machine learning model has been trained on diverse datasets to provide reliable predictions, but slight deviations may occur.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleAnswer(this)">4. Can I predict for someone else?</h3>
+            <p>Yes, you can input the relevant features for anyone you want to predict age for. Just ensure the data is accurate for better predictions.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleAnswer(this)">5. Is my data safe?</h3>
+            <p>Your data privacy is a top priority. Inputs are only used for prediction and visualization purposes. No data is shared externally.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3 onclick="toggleAnswer(this)">6. Can I download my prediction results?</h3>
+            <p>Depending on the system setup, you may be able to download results as PDF or CSV for record-keeping and analysis.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+function toggleAnswer(element) {
+    const p = element.nextElementSibling;
+    if (p.style.display === "block") {
+        p.style.display = "none";
+    } else {
+        p.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

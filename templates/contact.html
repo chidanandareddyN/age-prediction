@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Prediction Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url("https://static.vecteezy.com/system/resources/previews/025/791/195/non_2x/abstract-yellow-orange-colorful-template-banner-with-gradient-color-and-small-polka-dot-technology-background-design-with-liquid-shape-design-vector.jpg") no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    header {
+        background-color: rgba(251, 192, 45, 0.9);
+        color: rgb(12, 12, 12);
+        padding: 20px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 30px auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+    }
+
+    .chart-box {
+        background: rgba(255,255,255,0.95);
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0px 8px 25px rgba(255, 193, 7, 0.3);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .chart-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 12px 30px rgba(255, 193, 7, 0.5);
+    }
+
+    h3 {
+        color: #090909;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<header>Age Prediction Dashboard</header>
+
+<div class="container">
+
+    <!-- 1. Line Chart: Predicted Age Over Time -->
+    <div class="chart-box">
+        <h3>Predicted Age Over Time</h3>
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <!-- 2. Pie Chart: Age Distribution -->
+    <div class="chart-box">
+        <h3>Age Distribution</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- 3. Bar Chart: Predicted vs Actual Age -->
+    <div class="chart-box">
+        <h3>Prediction Comparison</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <!-- 4. Scatter Plot: Feature vs Predicted Age -->
+    <div class="chart-box">
+        <h3>Height vs Predicted Age</h3>
+        <canvas id="scatterChart"></canvas>
+    </div>
+
+    <!-- 5. Histogram: Predicted Age Frequency -->
+    <div class="chart-box">
+        <h3>Predicted Age Histogram</h3>
+        <canvas id="histChart"></canvas>
+    </div>
+
+    <!-- 6. Box Plot: Prediction Errors -->
+    <div class="chart-box">
+        <h3>Prediction Error Box Plot</h3>
+        <canvas id="boxChart"></canvas>
+    </div>
+
+    <!-- 7. Radar Chart: Feature Contribution -->
+    <div class="chart-box">
+        <h3>Feature Contribution</h3>
+        <canvas id="radarChart"></canvas>
+    </div>
+
+    <!-- 8. Heatmap: Feature Correlation -->
+    <div class="chart-box">
+        <h3>Feature Correlation</h3>
+        <canvas id="heatChart"></canvas>
+    </div>
+
+    <!-- 9. Area Chart: Cumulative Predictions -->
+    <div class="chart-box">
+        <h3>Cumulative Predictions</h3>
+        <canvas id="areaChart"></canvas>
+    </div>
+
+    <!-- 10. Doughnut Chart: Age Group Percentages -->
+    <div class="chart-box">
+        <h3>Age Group Percentages</h3>
+        <canvas id="doughnutChart"></canvas>
+    </div>
+
+    <!-- 11. Gauge Chart: Prediction Confidence -->
+    <div class="chart-box">
+        <h3>Prediction Confidence</h3>
+        <canvas id="gaugeChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+    // 1. Line Chart
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+            datasets: [{
+                label: 'Predicted Age',
+                data: [25,26,27,28,29,30,30],
+                borderColor: '#FBC02D',
+                backgroundColor: 'rgba(251,192,45,0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        }
+    });
+
+    // 2. Pie Chart
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: ['20-25','26-30','31-35','36-40'],
+            datasets: [{
+                data: [10,20,15,5],
+                backgroundColor: ['#FBC02D','#F9A825','#FFB300','#FFC107']
+            }]
+        }
+    });
+
+    // 3. Bar Chart
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Sample 1','Sample 2','Sample 3','Sample 4'],
+            datasets: [
+                {label:'Predicted Age', data:[25,30,28,32], backgroundColor:'#FBC02D'},
+                {label:'Actual Age', data:[26,29,27,31], backgroundColor:'#F9A825'}
+            ]
+        },
+        options: { responsive:true }
+    });
+
+    // 4. Scatter Plot
+    new Chart(document.getElementById('scatterChart'), {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Height vs Predicted Age',
+                data: [{x:160,y:25},{x:165,y:27},{x:170,y:29},{x:175,y:30},{x:180,y:32}],
+                backgroundColor: '#FBC02D'
+            }]
+        },
+        options: {
+            scales: {
+                x: { title: { display: true, text: 'Height (cm)' } },
+                y: { title: { display: true, text: 'Predicted Age' } }
+            }
+        }
+    });
+
+    // 5. Histogram (using bar chart approximation)
+    new Chart(document.getElementById('histChart'), {
+        type: 'bar',
+        data: {
+            labels: ['20-22','23-25','26-28','29-31','32-34'],
+            datasets: [{ label:'Frequency', data:[5,10,15,7,3], backgroundColor:'#FBC02D'}]
+        }
+    });
+
+    // 6. Box Chart approximation using bar (Chart.js doesn't have native boxplot without plugin)
+    new Chart(document.getElementById('boxChart'), {
+        type: 'bar',
+        data: {
+            labels:['Min','Q1','Median','Q3','Max'],
+            datasets:[{label:'Prediction Error', data:[-3,-1,0,1,3], backgroundColor:'#FBC02D'}]
+        }
+    });
+
+    // 7. Radar Chart
+    new Chart(document.getElementById('radarChart'), {
+        type: 'radar',
+        data: {
+            labels:['Height','Weight','Sleep','Activity','Diet'],
+            datasets:[{
+                label:'Feature Contribution',
+                data:[8,7,6,9,5],
+                backgroundColor:'rgba(251,192,45,0.2)',
+                borderColor:'#FBC02D'
+            }]
+        }
+    });
+
+    // 8. Heatmap approximation (use matrix of colors)
+    new Chart(document.getElementById('heatChart'), {
+        type:'matrix', // requires Chart.js matrix plugin (placeholder)
+        data:{}, options:{}
+    });
+
+    // 9. Area Chart (line with fill)
+    new Chart(document.getElementById('areaChart'), {
+        type:'line',
+        data:{
+            labels:['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+            datasets:[{
+                label:'Cumulative Predictions',
+                data:[5,10,20,35,50,65,80],
+                backgroundColor:'rgba(251,192,45,0.3)',
+                borderColor:'#FBC02D',
+                fill:true
+            }]
+        }
+    });
+
+    // 10. Doughnut Chart
+    new Chart(document.getElementById('doughnutChart'), {
+        type:'doughnut',
+        data:{
+            labels:['20-25','26-30','31-35','36-40'],
+            datasets:[{
+                data:[10,20,15,5],
+                backgroundColor:['#FBC02D','#F9A825','#FFB300','#FFC107']
+            }]
+        }
+    });
+
+    // 11. Gauge Chart approximation (can use doughnut as semi-circle)
+    new Chart(document.getElementById('gaugeChart'), {
+        type:'doughnut',
+        data:{
+            labels:['Confidence','Remaining'],
+            datasets:[{data:[85,15], backgroundColor:['#FBC02D','#eeeeee']}]
+        },
+        options:{
+            rotation:-90*Math.PI/180,
+            circumference:180*Math.PI/180,
+            cutout:'70%'
+        }
+    });
+</script>
+
+</body>
+</html>

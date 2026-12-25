@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Prediction Dashboard</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url("https://pngmagic.com/webp_images/yellow-background-light.webp") no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 235, 59, 0.9); /* yellow-themed navbar */
+        padding: 15px 40px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .navbar h1 {
+        font-size: 24px;
+        margin: 0;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #000;
+        padding: 10px 18px;
+        background: rgba(255, 235, 59, 0.8);
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 193, 7, 0.9);
+    }
+
+    /* Dashboard Grid */
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        padding: 40px;
+    }
+
+    /* Glass Stats Card */
+    .stats-card {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.3);
+        animation: fadeIn 1s ease-in-out;
+        transition: transform 0.3s;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stats-card h2 {
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 22px;
+        color: #000;
+    }
+
+    .stats-card p {
+        font-size: 16px;
+        color: #000;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 20px;
+        color: #000;
+        background: rgba(255, 235, 59, 0.8);
+        font-weight: bold;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h1>Age Prediction Dashboard</h1>
+    <div class="nav-links">
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Dashboard</a>
+        <a href="{{ url_for('FAQ') }}">FAQ / Help</a>
+        <a href="{{ url_for('home') }}">Prediction</a>
+        <a href="{{ url_for('login') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Dashboard Cards -->
+<div class="dashboard">
+    <!-- Latest Prediction -->
+    <div class="stats-card">
+    <h2>Average Human Lifespan</h2>
+    <p>The global average life expectancy is around <strong>72.6 years</strong> according to WHO.</p>
+</div>
+
+<div class="stats-card">
+    <h2>Age Milestones</h2>
+    <p>Common life stages include:</p>
+    <p>Childhood: 0-12 years</p>
+    <p>Teenage: 13-19 years</p>
+    <p>Young Adult: 20-35 years</p>
+    <p>Middle Age: 36-55 years</p>
+    <p>Senior: 56+ years</p>
+</div>
+
+<div class="stats-card">
+    <h2>Health and Aging</h2>
+    <p>Physical fitness, diet, sleep, and mental health greatly influence healthy aging.</p>
+</div>
+
+<div class="stats-card">
+    <h2>Population Age Groups</h2>
+    <p>Worldwide age distribution:</p>
+    <p>0-14 years: 26%</p>
+    <p>15-64 years: 65%</p>
+    <p>65+ years: 9%</p>
+</div>
+
+<div class="stats-card">
+    <h2>Average Age Trends</h2>
+    <p>Globally, the median age has been increasing due to lower birth rates and longer life expectancy.</p>
+</div>
+
+<div class="stats-card">
+    <h2>Fun Facts About Age</h2>
+    <p>The oldest verified human lived to be <strong>122 years</strong>. Genetics, lifestyle, and environment play key roles in longevity.</p>
+</div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2025 Age Prediction Using ML
+</div>
+
+</body>
+</html>
